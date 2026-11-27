@@ -1,0 +1,36 @@
+# Keep the Vercel upload lean and free of local/operator junk.
+node_modules
+.next
+.git
+.vercel
+.env
+.env.*
+!.env.example
+
+# Local Windows Postgres / scratch
+.p14.11-snapshot
+.p14.12r-snapshot
+.p14.13-snapshot
+.p14.13-reconcile
+.p14.14r-snapshot
+.p14.14r-reconcile
+.p14.15-pre-cutover-snapshot
+.p14.15-pre-cutover-reconcile
+.p14.17-json-archive
+tmp_mentor_shapes.txt
+*.tsbuildinfo
+
+# Large pitch decks are not needed to run the app
+docs/hackathon/*.pptx
+docs/hackathon/*.py
+docs/hackathon/**/*.pptx
+
+# Operator audit markers / local data dumps
+data/users.json
+data/workspaces
+data/events.json
+data/nac-demo.json
+data/guard-decisions.json
+data/.p14.*
+data/.p15.*
+data/.p16.*

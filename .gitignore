@@ -61,6 +61,11 @@ yarn-error.log*
 # vercel
 .vercel
 
+# local scratch / zip staging
+tmp_mentor_shapes.txt
+tmp/
+*.zip
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts

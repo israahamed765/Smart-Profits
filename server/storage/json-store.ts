@@ -51,7 +51,7 @@ export async function readJsonFile<T>(rel: string, fallback: T): Promise<T> {
 
   for (const file of [writablePath(rel), shippedPath(rel)]) {
     try {
-      const raw = await fs.readFile(file, "utf8");
+      const raw = await fs.readFile(/*turbopackIgnore: true*/ file, "utf8");
       memory.set(rel, raw);
       return JSON.parse(raw) as T;
     } catch {
@@ -91,11 +91,11 @@ export async function listJsonFiles<T>(dirRel: string): Promise<Array<{ name: st
 
   for (const dir of [writablePath(dirRel), shippedPath(dirRel)]) {
     try {
-      const names = await fs.readdir(dir);
+      const names = await fs.readdir(/*turbopackIgnore: true*/ dir);
       for (const name of names) {
         if (!name.endsWith(".json") || rows.has(name)) continue;
         try {
-          const raw = await fs.readFile(path.join(dir, name), "utf8");
+          const raw = await fs.readFile(/*turbopackIgnore: true*/ path.join(dir, name), "utf8");
           rows.set(name, JSON.parse(raw) as T);
         } catch {
           // skip

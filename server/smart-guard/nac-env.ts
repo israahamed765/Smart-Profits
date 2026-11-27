@@ -24,8 +24,13 @@ export function allowSimulatorDemoCode(nodeEnv = process.env.NODE_ENV, key = nac
 
 export function nacMode(nodeEnv = process.env.NODE_ENV, key = nacLiveKey()): NacMode {
   if (key) return "live";
-  if (nodeEnv === "production") {
+  // Vercel/serverless: allow local simulator when the RapidAPI key is not set yet,
+  // so official +999 sandbox MSISDNs and demos still work. Prefer setting NAC_API_KEY.
+  if (nodeEnv === "production" && !process.env.VERCEL) {
     throw new Error("NAC_API_KEY is required in production.");
+  }
+  if (nodeEnv === "production" && process.env.VERCEL) {
+    console.warn("[smart-guard] NAC_API_KEY missing on Vercel — using simulator mode.");
   }
   return "simulator";
 }
